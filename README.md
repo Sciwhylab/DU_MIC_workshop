@@ -1,8 +1,8 @@
-# Delhi University MIC Workshop: Medical Image Computing Embeddings & Notebooks
+# Delhi University MIC Workshop: Feature Embeddings & Notebooks
 
-This repository contains the pre-extracted embeddings, companion metadata tables, zero-shot text prototypes, raw inspection samples, and Google Colab notebooks for the **Delhi University online workshop on Deep Learning for Medical Image Computing (MIC)**, focused on Mammography and Histopathology (WSI patches).
+This repository contains the pre-extracted embeddings, companion metadata tables, zero-shot text prototypes, raw inspection samples, and Google Colab notebooks for the **Online workshop on Deep Learning for Medical Image Computing (MIC)**, focused on Mammography and Histopathology (WSI patches).
 
-All GPU feature extraction was performed offline so participants can run the complete hands-on evaluation pipeline on a standard **Google Colab CPU runtime** without requiring local GPUs, Hugging Face tokens, or Kaggle API keys.
+All GPU feature extraction was performed offline so participants can run the complete hands-on evaluation pipeline on a standard **Google Colab T-4 GPU runtime** without requiring local GPUs.
 
 ---
 
@@ -11,7 +11,7 @@ All GPU feature extraction was performed offline so participants can run the com
 Open the starter notebook directly from GitHub in Google Colab:
 
 ```text
-https://colab.research.google.com/github/<org-name>/<repo-name>/blob/main/DU_MIC_workshop_torch_fixed.ipynb
+https://github.com/Sciwhylab/DU_MIC_workshop/blob/main/DU_MIC_Workshop_live.ipynb
 ```
 
 During execution, the first code cell verifies the working directory, clones the repository, and installs lightweight DICOM decompression packages (`pydicom`, `pylibjpeg`, `pylibjpeg-libjpeg`). No Google Drive permissions or org write access are required—simply run the cells on your own ephemeral runtime and save any edits via **File → Save a copy in Drive** or to your own GitHub fork.
@@ -36,9 +36,10 @@ During execution, the first code cell verifies the working directory, clones the
 ## Repository Structure
 
 ```text
-<repo-name>/
+<DU_MIC_workshop>/
 ├── README.md
-├── DU_MIC_workshop_torch_fixed.ipynb          # Starter notebook for live Colab execution
+├── DU_MIC_Workshop_live.ipynb                 # Notebook for live Colab execution
+├── DU_MIC_Workshop_completed.ipynb                 # Completed notebook for reference
 ├── samples/                                   # Raw DICOM & RGB samples for visual inspection
 │   ├── pt_023_02.dcm
 │   ├── pt_041_02.dcm
@@ -70,7 +71,7 @@ During execution, the first code cell verifies the working directory, clones the
 
 1. **Raw Data Inspection:** Compare 12–16-bit mammography DICOM headers and pixel arrays against rendered PNGs using broken y-axis probability density histograms, alongside RGB channel histograms for BreakHis 100X H&E patches.
 2. **Data Leakage Audit & Linear Probing:** Contrast ungrouped `StratifiedKFold` against patient-grouped `StratifiedGroupKFold` (`LogisticRegression`, $C = 0.1$, per-fold `StandardScaler`) to quantify patient-level leakage inflation.
-3. **PyTorch MLP Probe:** Train a regularized, 5-fold leak-free `TabularMLPProbe` (`hidden_dims=(64, 16)`, `dropout=0.4`, `weight_decay=1e-1`, `lr=1e-4`, `grad_clip=1.0`, best-checkpoint restoration) and evaluate ROC-AUC and F1.
+3. **PyTorch MLP Probe:** Train a regularized, 5-fold leak-free (`hidden_dims=(64, 16)`, `dropout=0.4`, `weight_decay=1e-1`, `lr=1e-4`, `grad_clip=1.0`, best-checkpoint restoration) and evaluate ROC-AUC and F1.
 4. **Zero-Shot vs. Supervised Benchmark:** Compare zero-shot clinical text-prototype scores against 5-fold linear and MLP probes across modalities and clinical subgroups.
 
 ---
