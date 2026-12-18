@@ -100,3 +100,8 @@ During execution, the first code cell verifies the working directory, clones the
 * **No Local Setup Needed:** All packages (`numpy`, `pandas`, `pyarrow`, `Pillow`, `scikit-learn`, `matplotlib`, `seaborn`, `torch`) are preinstalled on Google Colab; only `pydicom` and JPEG plugins are installed in Cell 1.
 * **Connectivity Issues:** If campus or ISP DNS interferes with GitHub or Colab access, enable Secure DNS in your browser (using a public resolver such as `1.1.1.1` or `8.8.8.8`) or refer to the offline executed notebook if included in the repository.
 * **Dataset & Model Licenses:** Refer to the original dataset sources (**BreakHis** and **IBIA IMDB 2.0 `MAMOS_1000000050`**) and model cards (`owkin/phikon-v2`, `batmanLab/Mammo-FM`, `google/medsiglip-448`) for citation and non-commercial/research usage terms.
+
+## Citations
+1. Phikon v2 - Filiot, A., Jacob, P., Mac Kain, A., & Saillard, C. (2024). Phikon-v2, a large and public feature extractor for biomarker prediction. arXiv preprint arXiv:2409.09173.
+2. Mammo-FM - Ghosh, S., Joshi, V. P., Syed, R., Budhraja, P., Kassem, A., Morrison, K. C., ... & Batmanghelich, K. (2025). Mammo-FM: Breast-specific foundational model for Integrated Mammographic Diagnosis, Prognosis, and Reporting. arXiv preprint arXiv:2512.00198.
+3. MedSigLIP-448 - Sellergren, A., Kazemzadeh, S., Mahvar, F., Kiraly, A., Traverse, M., Kohlberger, T., ... & Yang, L. (2026). An open vision-language model for diverse medical applications. Nature medicine, 1-10.
