@@ -10,9 +10,8 @@ All GPU feature extraction was performed offline so participants can run the com
 
 Open the starter notebook directly from GitHub in Google Colab:
 
-```text
-https://github.com/Sciwhylab/DU_MIC_workshop/blob/main/DU_MIC_Workshop_live.ipynb
-```
+https://colab.research.google.com/github/Sciwhylab/DU_MIC_workshop/blob/main/DU_MIC_Workshop_live.ipynb
+
 
 During execution, the first code cell verifies the working directory, clones the repository, and installs lightweight DICOM decompression packages (`pydicom`, `pylibjpeg`, `pylibjpeg-libjpeg`). No Google Drive permissions or org write access are required—simply run the cells on your own ephemeral runtime and save any edits via **File → Save a copy in Drive** or to your own GitHub fork.
 
